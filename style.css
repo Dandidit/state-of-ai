@@ -59,6 +59,14 @@ body {
   font-size: 0.75rem;
   color: var(--muted);
 }
+/* Ad slot: reserves 300x250 so the page doesn't shift when the ad loads. */
+.ad-slot {
+  width: 300px;
+  max-width: 100%;
+  min-height: 250px;
+  margin: 16px auto;
+  overflow: hidden;
+}
 main {
   max-width: 900px;
   margin: 0 auto;
