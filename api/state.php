@@ -42,6 +42,10 @@ function getState(): ?array
     if (!is_dir(CACHE_DIR)) {
         @mkdir(CACHE_DIR, 0755, true);
     }
+    // Recreate the access rule if the hidden file was missed during upload.
+    if (is_dir(CACHE_DIR) && !is_file(CACHE_DIR . '/.htaccess')) {
+        @file_put_contents(CACHE_DIR . '/.htaccess', "Require all denied\n");
+    }
     $lock = @fopen(LOCK_FILE, 'c');
     if ($lock === false) {
         error_log('state.php: cache directory is not writable: ' . CACHE_DIR);
@@ -119,11 +123,11 @@ function parseModels($items): ?array
         return null;
     }
     return array_map(function ($m) {
-        $name = ($m['modelId'] ?? '') ?: ($m['id'] ?? '');
+        $name = text($m['modelId'] ?? '') ?: text($m['id'] ?? '');
         return [
             'name' => $name,
-            'likes' => $m['likes'] ?? 0,
-            'downloads' => $m['downloads'] ?? 0,
+            'likes' => number($m['likes'] ?? 0),
+            'downloads' => number($m['downloads'] ?? 0),
             'url' => 'https://huggingface.co/' . $name,
         ];
     }, array_values($items));
@@ -136,10 +140,10 @@ function parseRepos($items): ?array
     }
     return array_map(function ($r) {
         return [
-            'name' => $r['full_name'] ?? '',
-            'stars' => $r['stargazers_count'] ?? 0,
-            'description' => $r['description'] ?? null,
-            'url' => $r['html_url'] ?? '',
+            'name' => text($r['full_name'] ?? ''),
+            'stars' => number($r['stargazers_count'] ?? 0),
+            'description' => isset($r['description']) ? text($r['description']) : null,
+            'url' => httpsUrl($r['html_url'] ?? ''),
         ];
     }, array_values($items));
 }
@@ -151,12 +155,32 @@ function parseStories($items): ?array
     }
     return array_map(function ($h) {
         return [
-            'title' => $h['title'] ?? '',
-            'points' => $h['points'] ?? 0,
-            'comments' => $h['num_comments'] ?? 0,
-            'url' => ($h['url'] ?? '') ?: 'https://news.ycombinator.com/item?id=' . ($h['objectID'] ?? ''),
+            'title' => text($h['title'] ?? ''),
+            'points' => number($h['points'] ?? 0),
+            'comments' => number($h['num_comments'] ?? 0),
+            // Stories without a usable HTTPS link point to their Hacker News discussion.
+            'url' => httpsUrl($h['url'] ?? '')
+                ?: 'https://news.ycombinator.com/item?id=' . rawurlencode(text($h['objectID'] ?? '')),
         ];
     }, array_values($items));
+}
+
+// Upstream data is untrusted: force every field to the type the frontend expects.
+function text($value): string
+{
+    return is_scalar($value) ? (string) $value : '';
+}
+
+function number($value): int
+{
+    return is_numeric($value) ? (int) $value : 0;
+}
+
+// Returns the URL if it is absolute HTTPS, otherwise an empty string.
+function httpsUrl($value): string
+{
+    $url = text($value);
+    return preg_match('#^https://[^/?\#\s]#i', $url) ? $url : '';
 }
 
 function buildPayload(array $data): array
@@ -189,6 +213,8 @@ function fetchAll(array $urls): array
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_FOLLOWLOCATION => true,
             CURLOPT_MAXREDIRS => 3,
+            CURLOPT_PROTOCOLS => CURLPROTO_HTTPS,
+            CURLOPT_REDIR_PROTOCOLS => CURLPROTO_HTTPS, // Never follow a redirect to plain HTTP.
             CURLOPT_CONNECTTIMEOUT => 5,
             CURLOPT_TIMEOUT => 10,
             CURLOPT_USERAGENT => 'state-of-ai-app', // GitHub rejects requests without one.
@@ -261,6 +287,7 @@ function sendJson(int $status, array $body): void
     $json = encodeJson($body);
     http_response_code($status);
     header('Content-Type: application/json; charset=utf-8');
+    header('X-Content-Type-Options: nosniff');
     // The file cache above is the 15-minute cache; don't let browsers or a CDN add to it.
     header('Cache-Control: ' . ($status === 200 ? 'no-cache' : 'no-store'));
     if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'HEAD') {
