@@ -1,15 +1,33 @@
+let hasData = false;
+
 async function load() {
   try {
     const res = await fetch('/api/state.php');
+    if (!res.ok) throw new Error(`API returned HTTP ${res.status}`);
     const data = await res.json();
     renderHype(data.hypeIndex);
     renderUpdated(data.updatedAt);
     renderModels(data.models || []);
     renderRepos(data.repos || []);
     renderStories(data.stories || []);
+    hasData = true;
   } catch (e) {
-    document.getElementById('models').textContent = 'Failed to load data.';
+    console.error('Failed to load dashboard data:', e);
+    renderError();
   }
+}
+
+function renderError() {
+  const updated = document.getElementById('updatedAt');
+  if (hasData) {
+    // Keep the last good data on screen if only a refresh failed.
+    updated.textContent = 'Could not refresh. Showing earlier data; retrying every 5 minutes.';
+    return;
+  }
+  updated.textContent = 'Live data is temporarily unavailable. Retrying every 5 minutes.';
+  ['models', 'repos', 'stories'].forEach(id => {
+    document.getElementById(id).textContent = 'Failed to load data.';
+  });
 }
 
 function renderHype(value) {

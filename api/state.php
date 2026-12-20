@@ -263,5 +263,7 @@ function sendJson(int $status, array $body): void
     header('Content-Type: application/json; charset=utf-8');
     // The file cache above is the 15-minute cache; don't let browsers or a CDN add to it.
     header('Cache-Control: ' . ($status === 200 ? 'no-cache' : 'no-store'));
-    echo $json;
+    if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'HEAD') {
+        echo $json;
+    }
 }
