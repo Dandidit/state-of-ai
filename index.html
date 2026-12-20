@@ -3,14 +3,119 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>State of AI — the live pulse of the AI world</title>
-<meta name="description" content="A live dashboard tracking trending AI models, GitHub repos, and Hacker News stories, updated continuously.">
+<meta name="referrer" content="no-referrer-when-downgrade">
+<link rel="canonical" href="https://state-of-ai.synkosys.com/">
+<title>Trending AI Models, GitHub Repos &amp; News | State of AI</title>
+<meta name="description" content="See trending AI models on Hugging Face, popular AI GitHub repositories and the latest Hacker News AI stories in one free dashboard, updated every 15 minutes.">
+<!-- Open Graph / Social Sharing -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://state-of-ai.synkosys.com/">
+<meta property="og:title" content="State of AI – Live AI Trends, Models & GitHub Projects">
+<meta property="og:description" content="Explore trending AI models, popular GitHub repositories and Hacker News stories. Track the latest developments in artificial intelligence.">
+<meta property="og:image" content="https://state-of-ai.synkosys.com/og-image.png">
+<meta property="og:site_name" content="State of AI">
+<meta property="og:locale" content="en_US">
+
+<!-- Twitter / X Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="State of AI – Live AI Trends, Models & GitHub Projects">
+<meta name="twitter:description" content="Explore trending AI models, popular GitHub repositories and Hacker News stories.">
+<meta name="twitter:image" content="https://state-of-ai.synkosys.com/og-image.png">
+<!-- Structured data. Keep the FAQ answers identical to the visible FAQ section. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://state-of-ai.synkosys.com/#website",
+      "url": "https://state-of-ai.synkosys.com/",
+      "name": "State of AI",
+      "description": "See trending AI models on Hugging Face, popular AI GitHub repositories and the latest Hacker News AI stories in one free dashboard, updated every 15 minutes.",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://state-of-ai.synkosys.com/#app",
+      "url": "https://state-of-ai.synkosys.com/",
+      "name": "State of AI",
+      "description": "See trending AI models on Hugging Face, popular AI GitHub repositories and the latest Hacker News AI stories in one free dashboard, updated every 15 minutes.",
+      "applicationCategory": "ReferenceApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "isAccessibleForFree": true,
+      "image": "https://state-of-ai.synkosys.com/og-image.png",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://state-of-ai.synkosys.com/#website"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://state-of-ai.synkosys.com/#faq",
+      "isPartOf": {
+        "@id": "https://state-of-ai.synkosys.com/#website"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What does State of AI track?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It tracks three public signals: AI models gaining likes on Hugging Face, popular AI repositories on GitHub, and AI stories on Hacker News. Each list shows up to six items."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How often is the data updated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The server collects new data about every 15 minutes, and an open page checks for updates every 5 minutes. If a source is temporarily unavailable, its most recent results may be shown for up to 24 hours."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does a high AI Hype Index mean?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It means the items currently listed have a lot of likes, stars and points between them. It measures attention in these three communities, not the quality, safety or commercial value of AI, and it is not investment advice."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why do some GitHub repositories stay on the list for a long time?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Repositories are ranked by their total stars, not by how many they gained this week. Large projects that are still being actively developed therefore tend to stay near the top."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is State of AI free to use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The dashboard is free and does not require an account."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is State of AI affiliated with Hugging Face, GitHub or Hacker News?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. State of AI is an independent dashboard that uses publicly available data from these services."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="hero">
-    <h1>📊 State of AI</h1>
-    <p>The live pulse of the AI world — updated every few minutes.</p>
+    <h1>📊 State of AI: Live AI Trends</h1>
+    <p class="intro">See which AI models, open-source projects and news stories are getting attention right now. State of AI brings together live data from Hugging Face, GitHub and Hacker News in one free dashboard.</p>
     <div class="hype-wrap">
       <div class="hype-label">AI Hype Index</div>
       <div id="hypeValue" class="hype-value">--</div>
@@ -20,36 +125,77 @@
   </header>
 
   <!-- AD START: HilltopAds zone 7758269 (MultiTag Banner 300x250). Delete through AD END to disable. -->
-  <aside class="ad-slot" aria-label="Advertisement">
-<script>
-(function(qwuu){
-var d = document,
-    s = d.createElement('script'),
-    l = d.currentScript || d.scripts[d.scripts.length - 1];
-s.settings = qwuu || {};
-s.src = "//massivesalad.com/bSXDVbs.dPG/lj0jYyWrcZ/deUmJ9oupZ/UClnkpPvTzck3PNnTJgeyqNCjCkvtiN/z/cE1-OeDyIY3BMPwY";
-s.async = true;
-s.referrerPolicy = 'no-referrer-when-downgrade';
-l.parentNode.insertBefore(s, l);
-})({})
-</script>
-  </aside>
+  <!-- <aside class="ad-slot" aria-label="Advertisement">
+    <script>
+    (function(qwuu){
+    var d = document,
+        s = d.createElement('script'),
+        l = d.currentScript || d.scripts[d.scripts.length - 1];
+    s.settings = qwuu || {};
+    s.src = "//massivesalad.com/bSXDVbs.dPG/lj0jYyWrcZ/deUmJ9oupZ/UClnkpPvTzck3PNnTJgeyqNCjCkvtiN/z/cE1-OeDyIY3BMPwY";
+    s.async = true;
+    s.referrerPolicy = 'no-referrer-when-downgrade';
+    l.parentNode.insertBefore(s, l);
+    })({})
+    </script>
+  </aside> -->
   <!-- AD END -->
 
   <main>
+    <noscript>
+      <p class="panel-desc">The live lists and the AI Hype Index score need JavaScript. Without it, you can still read how the dashboard works below and follow the links to each source.</p>
+    </noscript>
+
     <section class="panel">
       <h2>🤗 Trending Hugging Face Models</h2>
+      <p class="panel-desc">The AI models that gained the most likes on <a href="https://huggingface.co/models" target="_blank" rel="noopener">Hugging Face</a> over the past 7 days, shown with their total likes and recent downloads.</p>
       <div id="models" class="list">Loading...</div>
     </section>
 
     <section class="panel">
-      <h2>⭐ Trending AI Repos on GitHub</h2>
+      <h2>⭐ Popular AI Repositories on GitHub</h2>
+      <p class="panel-desc">The most-starred <a href="https://github.com/topics/artificial-intelligence" target="_blank" rel="noopener">GitHub repositories tagged “artificial-intelligence”</a> that have had new code pushed in the past 7 days.</p>
       <div id="repos" class="list">Loading...</div>
     </section>
 
     <section class="panel">
-      <h2>💬 Top AI Stories on Hacker News</h2>
+      <h2>💬 Latest AI Stories on Hacker News</h2>
+      <p class="panel-desc">The newest stories matching “AI” on <a href="https://news.ycombinator.com/" target="_blank" rel="noopener">Hacker News</a> that have earned more than 30 points from its community.</p>
       <div id="stories" class="list">Loading...</div>
+    </section>
+
+    <section class="panel info" id="about">
+      <h2>What Is State of AI?</h2>
+      <p>State of AI is a live dashboard for following trends in artificial intelligence. AI news moves quickly and is spread across many sites, so this page gathers three useful signals in one place: the models people are trying, the open-source projects developers are building, and the stories the tech community is discussing.</p>
+      <p>Select any item to open the original model page, repository or story.</p>
+    </section>
+
+    <section class="panel info" id="ai-hype-index">
+      <h2>How the AI Hype Index Is Calculated</h2>
+      <p>The AI Hype Index is a score from 1 to 100 that sums up how much attention the items on this page are getting. It is a light-hearted indicator, not a scientific measurement. It combines three totals:</p>
+      <ul>
+        <li><strong>Likes:</strong> total likes on the listed Hugging Face models</li>
+        <li><strong>Stars:</strong> total stars on the listed GitHub repositories</li>
+        <li><strong>Points:</strong> total points on the listed Hacker News stories</li>
+      </ul>
+      <p class="formula">Index = 8 + 6 × (log₁₀(likes + 1) + log₁₀(stars + 1) + log₁₀(points + 1))</p>
+      <p>The result is rounded and kept between 1 and 100. The logarithms stop one hugely popular project from dominating the score: a total has to grow about ten times to add 6 points. For example, 20,000 likes, 800,000 stars and 3,000 points give an index of 90.</p>
+    </section>
+
+    <section class="panel info" id="faq">
+      <h2>Frequently Asked Questions</h2>
+      <h3>What does State of AI track?</h3>
+      <p>It tracks three public signals: AI models gaining likes on Hugging Face, popular AI repositories on GitHub, and AI stories on Hacker News. Each list shows up to six items.</p>
+      <h3>How often is the data updated?</h3>
+      <p>The server collects new data about every 15 minutes, and an open page checks for updates every 5 minutes. If a source is temporarily unavailable, its most recent results may be shown for up to 24 hours.</p>
+      <h3>What does a high AI Hype Index mean?</h3>
+      <p>It means the items currently listed have a lot of likes, stars and points between them. It measures attention in these three communities, not the quality, safety or commercial value of AI, and it is not investment advice.</p>
+      <h3>Why do some GitHub repositories stay on the list for a long time?</h3>
+      <p>Repositories are ranked by their total stars, not by how many they gained this week. Large projects that are still being actively developed therefore tend to stay near the top.</p>
+      <h3>Is State of AI free to use?</h3>
+      <p>Yes. The dashboard is free and does not require an account.</p>
+      <h3>Is State of AI affiliated with Hugging Face, GitHub or Hacker News?</h3>
+      <p>No. State of AI is an independent dashboard that uses publicly available data from these services.</p>
     </section>
   </main>
 

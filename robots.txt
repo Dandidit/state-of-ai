@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://state-of-ai.synkosys.com/sitemap.xml

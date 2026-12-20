@@ -61,11 +61,17 @@ body {
 }
 /* Ad slot: reserves 300x250 so the page doesn't shift when the ad loads. */
 .ad-slot {
-  width: 300px;
-  max-width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  max-width: 900px;
   min-height: 250px;
   margin: 16px auto;
-  overflow: hidden;
+  text-align: center; /* Centers the banner if the network wraps it in a full-width element. */
+}
+.ad-slot > * {
+  flex-shrink: 0; /* Keep the banner at 300x250 on narrow screens. */
 }
 main {
   max-width: 900px;
@@ -78,6 +84,42 @@ main {
 .panel h2 {
   font-size: 1.15rem;
   margin-bottom: 14px;
+}
+.hero .intro {
+  max-width: 640px;
+  margin: 0 auto 20px;
+  line-height: 1.5;
+}
+.panel-desc {
+  margin: -6px 0 14px;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.info {
+  line-height: 1.6;
+  font-size: 0.95rem;
+}
+.info h3 {
+  font-size: 1rem;
+  margin: 20px 0 4px;
+}
+.info p,
+.info ul {
+  margin: 0 0 12px;
+  color: var(--muted);
+}
+.info ul {
+  padding-left: 20px;
+}
+.info .formula {
+  background: var(--card);
+  border-radius: 10px;
+  padding: 14px 16px;
+  color: var(--text);
+}
+.panel-desc a {
+  color: var(--accent);
 }
 .list {
   display: flex;
