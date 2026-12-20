@@ -1,0 +1,18 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug full app",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "vercel dev --listen 3000",
+      "cwd": "${workspaceFolder}",
+      "serverReadyAction": {
+        "pattern": "Available at (https?://\\S+)",
+        "uriFormat": "%s",
+        "action": "debugWithChrome",
+        "webRoot": "${workspaceFolder}"
+      }
+    }
+  ]
+}
