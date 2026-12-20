@@ -1,6 +1,6 @@
 async function load() {
   try {
-    const res = await fetch('/api/state');
+    const res = await fetch('/api/state.php');
     const data = await res.json();
     renderHype(data.hypeIndex);
     renderUpdated(data.updatedAt);

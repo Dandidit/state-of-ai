@@ -1,0 +1,2 @@
+# Cache files are internal to api/state.php; never serve them directly.
+Require all denied
